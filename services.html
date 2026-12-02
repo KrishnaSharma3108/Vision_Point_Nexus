@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Services - Vision Point Opticals</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+margin: 0;
+min-height: 100vh;
+background-image: url("images/background.jpg");
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+font-family: Arial, sans-serif;
+color: white;
+}
+html {
+scroll-behavior: smooth;
+}
+header {
+background-color: rgba(75, 40, 20, 0.85);
+height: 115px;
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+header h1 {
+font-family: Georgia, serif;
+font-size: 38px;
+letter-spacing: 5px;
+color: antiquewhite;
+text-align: center;
+text-shadow: 2px 2px 5px black;
+margin: 0;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+width: 80%;
+}
+details {
+position: absolute;
+right: 35px;
+top: 30px;
+}
+summary {
+font-size: 35px;
+cursor: pointer;
+color: white;
+list-style: none;
+}
+nav {
+position: absolute;
+right: 0;
+top: 48px;
+width: 180px;
+background-color: saddlebrown;
+border-radius: 8px;
+z-index: 10;
+}
+nav a {
+display: block;
+color: white;
+text-decoration: none;
+padding: 15px;
+font-size: 17px;
+}
+nav a:hover {
+background-color: peru;
+}
+.breadcrumb {
+width: 90%;
+margin: 20px auto;
+font-size: 15px;
+}
+.breadcrumb a {
+color: wheat;
+text-decoration: none;
+}
+.service-hero {
+background-color: rgba(55, 30, 15, 0.82);
+width: 90%;
+margin: 40px auto;
+padding: 50px 35px;
+box-sizing: border-box;
+border: 1px solid wheat;
+border-radius: 10px;
+text-align: center;
+}
+.service-hero .tagline {
+color: wheat;
+font-size: 16px;
+letter-spacing: 4px;
+}
+.service-hero h2 {
+font-family: Georgia, serif;
+font-size: 46px;
+color: ivory;
+text-shadow: 2px 3px 5px black;
+}
+.service-hero p {
+font-size: 19px;
+line-height: 1.8;
+color: antiquewhite;
+}
+.service-section {
+background-color: rgba(255, 248, 220, 0.96);
+color: saddlebrown;
+width: 90%;
+margin: 35px auto;
+padding: 35px;
+box-sizing: border-box;
+border-radius: 10px;
+}
+.service-section h2 {
+font-family: Georgia, serif;
+font-size: 35px;
+text-align: center;
+color: saddlebrown;
+}
+.service-section h3 {
+font-family: Georgia, serif;
+color: saddlebrown;
+}
+.service-section p {
+font-size: 17px;
+line-height: 1.8;
+color: #493126;
+text-align: justify;
+}
+.service-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+margin-top: 30px;
+}
+.service-card {
+background-color: white;
+padding: 22px;
+border-radius: 10px;
+box-shadow: 2px 3px 10px lightgray;
+text-align: center;
+}
+.service-card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+border-radius: 8px;
+}
+.service-card h3 {
+font-family: Georgia, serif;
+font-size: 23px;
+}
+.service-card p {
+font-size: 15px;
+text-align: center;
+}
+.service-card a {
+display: inline-block;
+background-color: saddlebrown;
+color: white;
+padding: 11px 18px;
+text-decoration: none;
+border-radius: 5px;
+margin-top: 10px;
+}
+.service-card a:hover {
+background-color: peru;
+}
+.detail-box {
+background-color: white;
+padding: 22px;
+margin: 18px 0;
+border-radius: 8px;
+box-shadow: 2px 3px 8px lightgray;
+}
+.detail-box h3 {
+font-family: Georgia, serif;
+font-size: 23px;
+}
+.detail-box p {
+margin-bottom: 0;
+}
+.benefit-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+margin-top: 30px;
+}
+.benefit-card {
+background-color: white;
+padding: 24px;
+border-radius: 10px;
+box-shadow: 2px 3px 10px lightgray;
+text-align: center;
+}
+.benefit-card h3 {
+font-family: Georgia, serif;
+font-size: 21px;
+}
+.benefit-card p {
+font-size: 15px;
+text-align: center;
+}
+.process-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-top: 30px;
+}
+.process-card {
+background-color: white;
+width: 24%;
+padding: 22px;
+border-radius: 10px;
+text-align: center;
+box-shadow: 2px 3px 10px lightgray;
+}
+.process-number {
+font-size: 30px;
+font-family: Georgia, serif;
+color: peru;
+font-weight: bold;
+}
+.process-card h3 {
+font-size: 21px;
+}
+.process-card p {
+font-size: 15px;
+text-align: center;
+}
+.service-button {
+display: inline-block;
+background-color: saddlebrown;
+color: white;
+padding: 13px 25px;
+margin: 10px;
+text-decoration: none;
+border-radius: 5px;
+font-size: 16px;
+font-weight: bold;
+}
+.service-button:hover {
+background-color: peru;
+}
+.faq-item {
+background-color: white;
+margin: 18px 0;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 2px 3px 8px lightgray;
+}
+.faq-item h3 {
+font-family: Georgia, serif;
+font-size: 19px;
+color: saddlebrown;
+}
+.faq-item p {
+font-size: 16px;
+line-height: 1.7;
+}
+.location-box {
+background-color: white;
+padding: 30px;
+border-radius: 10px;
+text-align: center;
+}
+.location-box h3 {
+font-family: Georgia, serif;
+font-size: 27px;
+color: saddlebrown;
+}
+.top-btn {
+display: block;
+width: 150px;
+margin: 25px auto;
+padding: 12px;
+background-color: saddlebrown;
+color: white;
+text-align: center;
+text-decoration: none;
+border-radius: 5px;
+font-weight: bold;
+}
+.top-btn:hover {
+background-color: peru;
+}
+footer {
+background-color: rgba(55, 30, 15, 0.96);
+padding: 35px 20px;
+text-align: center;
+margin-top: 40px;
+}
+footer h2 {
+font-family: Georgia, serif;
+color: antiquewhite;
+letter-spacing: 3px;
+}
+footer p {
+color: wheat;
+line-height: 1.7;
+}
+.footer-links {
+display: flex;
+justify-content: center;
+gap: 25px;
+margin: 25px 0;
+}
+.footer-links a {
+color: antiquewhite;
+text-decoration: none;
+}
+.footer-links a:hover {
+color: gold;
+}
+footer .copyright {
+font-size: 14px;
+color: tan;
+border-top: 1px solid tan;
+padding-top: 18px;
+}
+</style>
+</head>
+<body>
+<header id="top">
+<h1>VISION POINT OPTICALS</h1>
+<details>
+<summary>☰</summary>
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+</nav>
+</details>
+</header>
+<div class="breadcrumb">
+<a href="index.html">Home</a> 
+</div>
+<div class="service-hero">
+<p class="tagline">CARE FOR YOUR VISION</p>
+<h2>Our Professional Optical Services</h2>
+<p>Discover helpful eyewear services, eye-testing facilities and professional guidance at Vision Point Opticals.</p>
+<a href="contact.html" class="service-button">Enquire About Services</a>
+<a href="products.html" class="service-button">Explore Products</a>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section">
+<h2>Our Services</h2>
+<p style="text-align:center;">We aim to provide a convenient eyewear experience through different optical services and product guidance.</p>
+<div class="service-grid">
+<div class="service-card">
+<img src="images/eyeglasses2.jpg" alt="Eye Testing">
+<h3>Eye Testing Facility</h3>
+<p>Explore our eye-testing facility to understand your vision requirements and discuss suitable next steps.</p>
+<a href="#eye-testing">Know More</a>
+</div>
+<div class="service-card">
+<img src="images/eyeglasses2.jpg" alt="Eyewear Consultation">
+<h3>Eyewear Consultation</h3>
+<p>Get assistance in exploring different frame designs, styles and eyewear options.</p>
+<a href="#eyewear-guidance">Know More</a>
+</div>
+<div class="service-card">
+<img src="images/eyeglasses2.jpg" alt="Lens Guidance">
+<h3>Lens Guidance</h3>
+<p>Understand different lens options and explore choices according to your prescription requirements.</p>
+<a href="#lens-guidance">Know More</a>
+</div>
+<div class="service-card">
+<img src="images/sunglass2.jpg" alt="Sunglasses Guidance">
+<h3>Sunglasses Selection</h3>
+<p>Explore different sunglasses styles, designs and UV protection specifications.</p>
+<a href="#sunglasses-guidance">Know More</a>
+</div>
+<div class="service-card">
+<img src="images/contact-lenses.jpg" alt="Contact Lens Assistance">
+<h3>Contact Lens Assistance</h3>
+<p>Get product information about contact lenses and appropriate professional fitting guidance.</p>
+<a href="#contact-guidance">Know More</a>
+</div>
+<div class="service-card">
+<img src="images/eyeglasses2.jpg" alt="Customer Assistance">
+<h3>Customer Assistance</h3>
+<p>Get help exploring collections, understanding displayed products and making enquiries.</p>
+<a href="#customer-support">Know More</a>
+</div>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section" id="eye-testing">
+<h2>Eye Testing Facility</h2>
+<p>Good vision plays an important role in everyday activities. At Vision Point Opticals, we provide an eye-testing facility to help customers understand their vision requirements.</p>
+<div class="detail-box">
+<h3>Vision Assessment</h3>
+<p>Customers can enquire about the eye-testing facility available at our store to understand their vision needs.</p>
+</div>
+<div class="detail-box">
+<h3>Professional Guidance</h3>
+<p>Our qualified staff can assist customers with information about the testing facility and available eyewear options. Appropriate eye examinations and prescriptions should be handled by qualified eye-care professionals.</p>
+</div>
+<div class="detail-box">
+<h3>Prescription Understanding</h3>
+<p>Customers can discuss their existing prescriptions and learn about different lens options with appropriate professional guidance.</p>
+</div>
+<div class="detail-box">
+<h3>Eyewear Selection After Testing</h3>
+<p>After obtaining suitable professional guidance, customers can explore eyeglasses and lens options according to their needs and preferences.</p>
+</div>
+<p style="text-align:center;">For eye-testing availability and appointment details, please contact our store.</p>
+<div style="text-align:center;">
+<a href="contact.html" class="service-button">Enquire About Eye Testing</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section" id="eyewear-guidance">
+<h2>Eyewear Consultation and Frame Selection</h2>
+<p>Choosing a suitable frame involves several factors, including comfort, design, material and personal preference. Our team aims to help customers explore different eyewear options.</p>
+<div class="detail-box">
+<h3>Frame Shape and Design</h3>
+<p>Explore different frame shapes such as round, rectangular, square, oval and cat-eye designs.</p>
+</div>
+<div class="detail-box">
+<h3>Frame Material</h3>
+<p>Compare different frame materials based on their appearance, weight, comfort and everyday requirements.</p>
+</div>
+<div class="detail-box">
+<h3>Frame Comfort</h3>
+<p>Consider how the frame fits around your nose and ears. A comfortable fit is important for regular use.</p>
+</div>
+<div class="detail-box">
+<h3>Collections for Different Age Groups</h3>
+<p>Explore separate eyewear collections for kids, men and women, featuring different styles and designs.</p>
+</div>
+<div style="text-align:center;">
+<a href="products.html#eyeglasses" class="service-button">Explore Eyeglasses</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section" id="lens-guidance">
+<h2>Lens Guidance and Consultation</h2>
+<p>The right lens depends on an individual's prescription, daily activities and visual requirements. We aim to help customers understand the lens options available in our collections.</p>
+<div class="detail-box">
+<h3>Single Vision Lenses</h3>
+<p>These lenses are designed to correct vision at one distance according to the prescribed power.</p>
+</div>
+<div class="detail-box">
+<h3>Bifocal Lenses</h3>
+<p>Bifocal lenses provide two vision zones, generally used for distance and near vision as prescribed.</p>
+</div>
+<div class="detail-box">
+<h3>Progressive Lenses</h3>
+<p>Progressive lenses provide a gradual change in lens power for distance, intermediate and near vision.</p>
+</div>
+<div class="detail-box">
+<h3>Lens Coatings</h3>
+<p>Customers can enquire about lens features and coatings such as anti-reflective and scratch-resistant options.</p>
+</div>
+<p>Final lens selection should be based on a valid prescription and guidance from an appropriate eye-care professional.</p>
+<div style="text-align:center;">
+<a href="products.html#eyeglasses" class="service-button">View Eyeglasses</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section" id="sunglasses-guidance">
+<h2>Sunglasses Selection and Guidance</h2>
+<p>Sunglasses are useful eyewear accessories for outdoor activities. We help customers explore available designs and understand important product features.</p>
+<div class="detail-box">
+<h3>Different Frame Styles</h3>
+<p>Explore different styles such as aviator, wayfarer, round, square and oversized sunglasses.</p>
+</div>
+<div class="detail-box">
+<h3>UV Protection</h3>
+<p>Check the product specifications for UV protection. Proper UV protection is important when choosing sunglasses for outdoor use.</p>
+</div>
+<div class="detail-box">
+<h3>Polarized Sunglasses</h3>
+<p>Enquire about polarized lenses, which are designed to reduce glare from reflective surfaces.</p>
+</div>
+<div class="detail-box">
+<h3>Comfort and Fit</h3>
+<p>Choose sunglasses that sit comfortably and provide suitable coverage for your face.</p>
+</div>
+<div style="text-align:center;">
+<a href="products.html#sunglasses" class="service-button">Explore Sunglasses</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section" id="contact-guidance">
+<h2>Contact Lens Assistance</h2>
+<p>Contact lenses offer an alternative to spectacles for suitable users. We provide information about available contact lens products and encourage professional guidance for selection and fitting.</p>
+<div class="detail-box">
+<h3>Daily Disposable Lenses</h3>
+<p>Daily disposable lenses are designed for single-day use and should be discarded according to their instructions.</p>
+</div>
+<div class="detail-box">
+<h3>Monthly Contact Lenses</h3>
+<p>Monthly lenses are designed for a specified wearing schedule and require proper cleaning and storage according to their instructions.</p>
+</div>
+<div class="detail-box">
+<h3>Contact Lens Care</h3>
+<p>Correct hygiene, handling, cleaning and storage are important when using reusable contact lenses.</p>
+</div>
+<div class="detail-box">
+<h3>Professional Fitting</h3>
+<p>Contact lenses require an appropriate prescription and professional fitting. Consult a qualified eye-care professional before using them.</p>
+</div>
+<div style="text-align:center;">
+<a href="products.html#contact-lenses" class="service-button">Explore Contact Lenses</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section" id="customer-support">
+<h2>Customer Assistance and Product Guidance</h2>
+<p>We believe that good customer service is an important part of choosing eyewear. Our team aims to make the process simple and convenient.</p>
+<div class="detail-box">
+<h3>Product Information</h3>
+<p>Customers can ask about product designs, available brands, displayed prices and product features.</p>
+</div>
+<div class="detail-box">
+<h3>Collection Assistance</h3>
+<p>Our staff can help customers explore eyeglasses, sunglasses and contact lens collections.</p>
+</div>
+<div class="detail-box">
+<h3>Price and Availability Enquiries</h3>
+<p>Customers can contact the store to confirm current prices, offers and stock availability.</p>
+</div>
+<div class="detail-box">
+<h3>Customer Communication</h3>
+<p>We aim to provide helpful responses to customer questions and product-related enquiries.</p>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section">
+<h2>Our Experienced and Qualified Team</h2>
+<p>Vision Point Opticals has 10 years of experience in the optical field. We value product knowledge, customer assistance and professional guidance in providing eyewear services.</p>
+<div class="benefit-grid">
+<div class="benefit-card">
+<h3>10 Years of Experience</h3>
+<p>Experience in the optical field and understanding of different eyewear requirements.</p>
+</div>
+<div class="benefit-card">
+<h3>Qualified Staff</h3>
+<p>Highly qualified staff with knowledge of eyewear products and customer needs.</p>
+</div>
+<div class="benefit-card">
+<h3>Customer Guidance</h3>
+<p>Assistance with exploring frames, lenses and eyewear collections.</p>
+</div>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section">
+<h2>How Our Service Works</h2>
+<p style="text-align:center;">We aim to make your eyewear experience simple through these steps.</p>
+<div class="process-container">
+<div class="process-card">
+<div class="process-number">01</div>
+<h3>Visit</h3>
+<p>Visit our store or explore our website to discover our products.</p>
+</div>
+<div class="process-card">
+<div class="process-number">02</div>
+<h3>Discuss</h3>
+<p>Discuss your eyewear preferences and requirements with our staff.</p>
+</div>
+<div class="process-card">
+<div class="process-number">03</div>
+<h3>Explore</h3>
+<p>Compare different designs, lens options and available collections.</p>
+</div>
+<div class="process-card">
+<div class="process-number">04</div>
+<h3>Choose</h3>
+<p>Select a suitable product after reviewing its features and professional guidance.</p>
+</div>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section">
+<h2>Why Choose Our Services?</h2>
+<p style="text-align:center;">We focus on making eyewear selection comfortable and customer-friendly.</p>
+<div class="benefit-grid">
+<div class="benefit-card">
+<h3>Eye Testing Facility</h3>
+<p>Access to an eye-testing facility at our store.</p>
+</div>
+<div class="benefit-card">
+<h3>10 Years of Experience</h3>
+<p>Experience in the optical field and eyewear products.</p>
+</div>
+<div class="benefit-card">
+<h3>Qualified Team</h3>
+<p>Staff with knowledge of eyewear collections and customer requirements.</p>
+</div>
+<div class="benefit-card">
+<h3>Multiple Collections</h3>
+<p>Explore eyeglasses, sunglasses and contact lenses.</p>
+</div>
+<div class="benefit-card">
+<h3>Different Styles</h3>
+<p>Discover different frame shapes, designs and styles.</p>
+</div>
+<div class="benefit-card">
+<h3>Customer Support</h3>
+<p>Get assistance with product enquiries and available options.</p>
+</div>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section">
+<h2>Frequently Asked Questions</h2>
+<p style="text-align:center;">Find answers to common questions about our optical services.</p>
+<div class="faq-item">
+<h3>1. Does Vision Point Opticals provide eye testing?</h3>
+<p>Yes, an eye-testing facility is available. Contact our store to enquire about availability and appointment details.</p>
+</div>
+<div class="faq-item">
+<h3>2. How many years of experience does the store have?</h3>
+<p>Vision Point Opticals has 10 years of experience in the optical field.</p>
+</div>
+<div class="faq-item">
+<h3>3. Does the store have qualified staff?</h3>
+<p>Yes, our store has highly qualified staff with knowledge of eyewear products and customer requirements.</p>
+</div>
+<div class="faq-item">
+<h3>4. Can I get help selecting eyeglasses?</h3>
+<p>Yes, our staff can help you explore different frame designs and available eyewear options.</p>
+</div>
+<div class="faq-item">
+<h3>5. What types of lenses can I enquire about?</h3>
+<p>You can enquire about single vision, bifocal, progressive and lens coating options.</p>
+</div>
+<div class="faq-item">
+<h3>6. Are sunglasses available for different age groups?</h3>
+<p>Yes, our website displays separate sunglasses collections for kids, men and women.</p>
+</div>
+<div class="faq-item">
+<h3>7. Can I enquire about contact lenses?</h3>
+<p>Yes, you can enquire about available contact lens products. Contact lenses should be selected with appropriate professional fitting and prescription guidance.</p>
+</div>
+<div class="faq-item">
+<h3>8. How can I enquire about eye testing?</h3>
+<p>Visit our Contact page or contact our store directly for testing availability and appointment information.</p>
+</div>
+<div class="faq-item">
+<h3>9. Where is Vision Point Opticals located?</h3>
+<p>Our store is located at Rani Ka Bagh, Amritsar, Punjab, India.</p>
+</div>
+<div class="faq-item">
+<h3>10. How can I contact the store?</h3>
+<p>Visit our Contact Us page to find our contact details and submit an enquiry.</p>
+</div>
+<div style="text-align:center;">
+<a href="contact.html" class="service-button">Contact Us</a>
+<a href="products.html" class="service-button">Explore Products</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-section">
+<h2>Visit Our Optical Store</h2>
+<p style="text-align:center;">Visit Vision Point Opticals to explore eyewear collections and enquire about available optical services.</p>
+<div class="location-box">
+<h3>Vision Point Opticals</h3>
+<p style="text-align:center;">Rani Ka Bagh, Amritsar, Punjab, India</p>
+<p style="text-align:center;">For eye testing, product availability and service enquiries, please contact our store.</p>
+<a href="contact.html" class="service-button">Contact Our Store</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="service-hero">
+<p class="tagline">YOUR VISION, OUR PRIORITY</p>
+<h2>We Are Here to Help You</h2>
+<p>Explore our eyewear collections and get in touch with Vision Point Opticals for further assistance.</p>
+<a href="products.html" class="service-button">Find Your Perfect Look</a>
+<a href="contact.html" class="service-button">Get in Touch</a>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<footer>
+<h2>VISION POINT OPTICALS</h2>
+<p>See Better. Look Better. Feel Better.</p>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact Us</a>
+</div>
+<p>Rani Ka Bagh, Amritsar, Punjab, India</p>
+<p>Thank you for visiting Vision Point Opticals.</p>
+</footer>
+</body>
+</html>

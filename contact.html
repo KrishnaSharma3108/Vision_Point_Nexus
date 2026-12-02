@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us - Vision Point Opticals</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+margin: 0;
+min-height: 100vh;
+background-image: url("images/background.jpg");
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+font-family: Arial, sans-serif;
+color: white;
+}
+html {
+scroll-behavior: smooth;
+}
+header {
+background-color: rgba(75, 40, 20, 0.85);
+height: 115px;
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+header h1 {
+font-family: Georgia, serif;
+font-size: 38px;
+letter-spacing: 5px;
+color: antiquewhite;
+text-align: center;
+text-shadow: 2px 2px 5px black;
+margin: 0;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+width: 80%;
+}
+details {
+position: absolute;
+right: 35px;
+top: 30px;
+}
+summary {
+font-size: 35px;
+cursor: pointer;
+color: white;
+list-style: none;
+}
+nav {
+position: absolute;
+right: 0;
+top: 48px;
+width: 180px;
+background-color: saddlebrown;
+border-radius: 8px;
+z-index: 10;
+}
+nav a {
+display: block;
+color: white;
+text-decoration: none;
+padding: 15px;
+font-size: 17px;
+}
+nav a:hover {
+background-color: peru;
+}
+.breadcrumb {
+width: 90%;
+margin: 20px auto;
+font-size: 15px;
+}
+.breadcrumb a {
+color: wheat;
+text-decoration: none;
+}
+.contact-hero {
+background-color: rgba(55, 30, 15, 0.82);
+width: 90%;
+margin: 40px auto;
+padding: 50px 35px;
+box-sizing: border-box;
+border: 1px solid wheat;
+border-radius: 10px;
+text-align: center;
+}
+.contact-hero .tagline {
+color: wheat;
+font-size: 16px;
+letter-spacing: 4px;
+}
+.contact-hero h2 {
+font-family: Georgia, serif;
+font-size: 46px;
+color: ivory;
+text-shadow: 2px 3px 5px black;
+}
+.contact-hero p {
+font-size: 19px;
+line-height: 1.8;
+color: antiquewhite;
+}
+.contact-section {
+background-color: rgba(255, 248, 220, 0.96);
+color: saddlebrown;
+width: 90%;
+margin: 35px auto;
+padding: 35px;
+box-sizing: border-box;
+border-radius: 10px;
+}
+.contact-section h2 {
+font-family: Georgia, serif;
+font-size: 35px;
+text-align: center;
+}
+.contact-section > p {
+font-size: 17px;
+line-height: 1.8;
+color: #493126;
+text-align: center;
+}
+.contact-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+margin-top: 30px;
+}
+.contact-card {
+background-color: white;
+padding: 25px;
+border-radius: 10px;
+box-shadow: 2px 3px 10px lightgray;
+text-align: center;
+}
+.contact-card h3 {
+font-family: Georgia, serif;
+font-size: 23px;
+color: saddlebrown;
+}
+.contact-card p {
+font-size: 16px;
+color: #493126;
+line-height: 1.7;
+}
+.contact-card a {
+color: saddlebrown;
+font-weight: bold;
+text-decoration: none;
+}
+.contact-card a:hover {
+color: peru;
+}
+.form-container {
+background-color: white;
+width: 85%;
+margin: 30px auto;
+padding: 30px;
+box-sizing: border-box;
+border-radius: 10px;
+box-shadow: 2px 3px 10px lightgray;
+}
+.form-container h3 {
+font-family: Georgia, serif;
+font-size: 27px;
+text-align: center;
+color: saddlebrown;
+}
+.form-container label {
+display: block;
+font-size: 16px;
+font-weight: bold;
+color: saddlebrown;
+margin-top: 18px;
+}
+.form-container input, .form-container select, .form-container textarea {
+width: 100%;
+padding: 13px;
+margin-top: 8px;
+box-sizing: border-box;
+border: 1px solid tan;
+border-radius: 5px;
+font-family: Arial, sans-serif;
+font-size: 15px;
+}
+.form-container textarea {
+height: 130px;
+resize: vertical;
+}
+.form-container input:focus, .form-container select:focus, .form-container textarea:focus {
+outline: 2px solid peru;
+}
+.form-button {
+display: block;
+background-color: saddlebrown;
+color: white;
+border: none;
+padding: 14px 30px;
+margin: 25px auto 0;
+border-radius: 5px;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+}
+.form-button:hover {
+background-color: peru;
+}
+.service-box {
+background-color: white;
+padding: 25px;
+margin: 20px 0;
+border-radius: 8px;
+box-shadow: 2px 3px 8px lightgray;
+}
+.service-box h3 {
+font-family: Georgia, serif;
+font-size: 23px;
+color: saddlebrown;
+}
+.service-box p {
+font-size: 16px;
+line-height: 1.7;
+color: #493126;
+}
+.location-box {
+background-color: white;
+padding: 30px;
+border-radius: 10px;
+text-align: center;
+}
+.location-box h3 {
+font-family: Georgia, serif;
+font-size: 27px;
+color: saddlebrown;
+}
+.location-box p {
+font-size: 17px;
+line-height: 1.8;
+color: #493126;
+}
+.contact-button {
+display: inline-block;
+background-color: saddlebrown;
+color: white;
+padding: 13px 25px;
+margin: 10px;
+text-decoration: none;
+border-radius: 5px;
+font-size: 16px;
+font-weight: bold;
+}
+.contact-button:hover {
+background-color: peru;
+}
+.faq-item {
+background-color: white;
+margin: 18px 0;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 2px 3px 8px lightgray;
+}
+.faq-item h3 {
+font-family: Georgia, serif;
+font-size: 19px;
+color: saddlebrown;
+}
+.faq-item p {
+font-size: 16px;
+line-height: 1.7;
+color: #493126;
+}
+.top-btn {
+display: block;
+width: 150px;
+margin: 25px auto;
+padding: 12px;
+background-color: saddlebrown;
+color: white;
+text-align: center;
+text-decoration: none;
+border-radius: 5px;
+font-weight: bold;
+}
+.top-btn:hover {
+background-color: peru;
+}
+footer {
+background-color: rgba(55, 30, 15, 0.96);
+padding: 35px 20px;
+text-align: center;
+margin-top: 40px;
+}
+footer h2 {
+font-family: Georgia, serif;
+color: antiquewhite;
+letter-spacing: 3px;
+}
+footer p {
+color: wheat;
+line-height: 1.7;
+}
+.footer-links {
+display: flex;
+justify-content: center;
+gap: 25px;
+margin: 25px 0;
+}
+.footer-links a {
+color: antiquewhite;
+text-decoration: none;
+}
+.footer-links a:hover {
+color: gold;
+}
+footer .copyright {
+font-size: 14px;
+color: tan;
+border-top: 1px solid tan;
+padding-top: 18px;
+}
+</style>
+</head>
+<body>
+<header id="top">
+<h1>VISION POINT OPTICALS</h1>
+<details>
+<summary>☰</summary>
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+</nav>
+</details>
+</header>
+<div class="breadcrumb">
+<a href="index.html">Home</a>
+</div>
+<div class="contact-hero">
+<p class="tagline">WE ARE HERE FOR YOU</p>
+<h2>Get in Touch With Us</h2>
+<p>Have a question about eyewear, eye testing or our services? We would be happy to assist you.</p>
+<a href="#enquiry" class="contact-button">Send an Enquiry</a>
+<a href="#location" class="contact-button">Visit Our Store</a>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-section">
+<h2>Contact Information</h2>
+<p>Connect with Vision Point Opticals for product enquiries, eye-testing information and customer assistance.</p>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Our Location</h3>
+<p>Rani Ka Bagh<br>Amritsar, Punjab<br>India</p>
+</div>
+<div class="contact-card">
+<h3>Our Experience</h3>
+<p>10 Years of Experience in the Optical Field</p>
+<p>Qualified Staff and Customer Assistance</p>
+</div>
+<div class="contact-card">
+<h3>Eye Testing</h3>
+<p>Eye-testing facility available for customers.</p>
+<a href="#eye-enquiry">Enquire About Eye Testing</a>
+</div>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-section" id="enquiry">
+<h2>Send Us an Enquiry</h2>
+<p>Complete the form below to tell us what you are looking for.</p>
+<div class="form-container">
+<h3>Customer Enquiry Form</h3>
+<form onsubmit="return false;">
+<label for="fullname">Full Name *</label>
+<input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+<label for="phone">Mobile Number *</label>
+<input type="tel" id="phone" name="phone" placeholder="Enter your mobile number" required>
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="Enter your email address">
+<label for="enquirytype">Enquiry Type *</label>
+<select id="enquirytype" name="enquirytype" required>
+<option value="">Select Enquiry Type</option>
+<option>Eyeglasses</option>
+<option>Sunglasses</option>
+<option>Contact Lenses</option>
+<option>Eye Testing</option>
+<option>Frame Consultation</option>
+<option>Lens Guidance</option>
+<option>Product Availability</option>
+<option>Other Enquiry</option>
+</select>
+<label for="agegroup">Collection</label>
+<select id="agegroup" name="agegroup">
+<option value="">Select Collection</option>
+<option>Kids Collection</option>
+<option>Men's Collection</option>
+<option>Women's Collection</option>
+<option>General Enquiry</option>
+</select>
+<label for="product">Product Name or Brand</label>
+<input type="text" id="product" name="product" placeholder="Enter product name or brand">
+<label for="contactmethod">Preferred Contact Method</label>
+<select id="contactmethod" name="contactmethod">
+<option value="">Select Contact Method</option>
+<option>Phone Call</option>
+<option>Email</option>
+<option>Store Visit</option>
+</select>
+<label for="message">Your Message *</label>
+<textarea id="message" name="message" placeholder="Write your enquiry or message here..." required></textarea>
+<button type="submit" class="form-button">Submit Enquiry</button>
+</form>
+<p style="text-align:center;font-size:13px;">Please provide correct details so the store can respond to your enquiry.</p>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-section" id="eye-enquiry">
+<h2>Eye Testing Enquiries</h2>
+<p>Vision Point Opticals has an eye-testing facility for customers. Contact our store to enquire about testing availability and appointment details.</p>
+<div class="service-box">
+<h3>Eye Testing Information</h3>
+<p>Our team can guide customers regarding the available eye-testing facility and related eyewear options. Eye examinations and prescriptions should be handled by appropriately qualified eye-care professionals.</p>
+</div>
+<div class="service-box">
+<h3>Professional Assistance</h3>
+<p>With 10 years of experience in the optical field and qualified staff, we aim to provide helpful product information and customer assistance.</p>
+</div>
+<div style="text-align:center;">
+<a href="#enquiry" class="contact-button">Enquire Now</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-section">
+<h2>Product Enquiries</h2>
+<p>Interested in any product from our collections? Contact us for information about availability, prices and product features.</p>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Eyeglasses</h3>
+<p>Explore Kids, Men's and Women's eyeglasses collections.</p>
+<a href="products.html#eyeglasses">View Eyeglasses</a>
+</div>
+<div class="contact-card">
+<h3>Sunglasses</h3>
+<p>Discover different sunglasses styles and available collections.</p>
+<a href="products.html#sunglasses">View Sunglasses</a>
+</div>
+<div class="contact-card">
+<h3>Contact Lenses</h3>
+<p>Explore available contact lens products and options.</p>
+<a href="products.html#contact-lenses">View Contact Lenses</a>
+</div>
+</div>
+<div style="text-align:center;">
+<a href="#enquiry" class="contact-button">Enquire About a Product</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-section" id="location">
+<h2>Visit Our Optical Store</h2>
+<p style="text-align:center;">We welcome customers to visit our store and explore our eyewear collections.</p>
+<div class="location-box">
+<h3>Vision Point Opticals</h3>
+<p><b>Address:</b></p>
+<p>Rani Ka Bagh, Amritsar, Punjab, India</p>
+<p>Visit us for product enquiries, eyewear assistance and information about our eye-testing facility.</p>
+<a href="#enquiry" class="contact-button">Send an Enquiry</a>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-section">
+<h2>Frequently Asked Questions</h2>
+<p>Some common questions about contacting Vision Point Opticals.</p>
+<div class="faq-item">
+<h3>1. How can I contact Vision Point Opticals?</h3>
+<p>You can use the enquiry form on this page or visit our optical store at Rani Ka Bagh, Amritsar.</p>
+</div>
+<div class="faq-item">
+<h3>2. Where is the store located?</h3>
+<p>Our store is located at Rani Ka Bagh, Amritsar, Punjab, India.</p>
+</div>
+<div class="faq-item">
+<h3>3. Can I enquire about a specific product?</h3>
+<p>Yes, use the enquiry form to mention the product name, brand and your requirements.</p>
+</div>
+<div class="faq-item">
+<h3>4. Can I enquire about eye testing?</h3>
+<p>Yes, select Eye Testing in the enquiry form to ask about testing availability and appointments.</p>
+</div>
+<div class="faq-item">
+<h3>5. Can I ask about product prices and discounts?</h3>
+<p>Yes, you can ask about current prices, offers and product availability through our enquiry form.</p>
+</div>
+<div class="faq-item">
+<h3>6. Do you have collections for kids, men and women?</h3>
+<p>Yes, separate eyeglasses and sunglasses collections are displayed on our Products page.</p>
+</div>
+<div class="faq-item">
+<h3>7. How many years of experience does the store have?</h3>
+<p>Vision Point Opticals has 10 years of experience in the optical field.</p>
+</div>
+<div class="faq-item">
+<h3>8. Does the store have qualified staff?</h3>
+<p>Yes, our store has highly qualified staff in the optical field to assist customers with eyewear enquiries.</p>
+</div>
+<div class="faq-item">
+<h3>9. Can I visit the store directly?</h3>
+<p>Yes, customers can visit our store at Rani Ka Bagh, Amritsar, to explore collections and enquire about services.</p>
+</div>
+<div class="faq-item">
+<h3>10. How can I find your product collections?</h3>
+<p>Visit the Products page through the navigation menu or use the product category links on this page.</p>
+</div>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<div class="contact-hero">
+<p class="tagline">VISION POINT OPTICALS</p>
+<h2>We Look Forward to Assisting You</h2>
+<p>Explore our collections, ask your questions and visit us for a helpful eyewear experience.</p>
+<a href="products.html" class="contact-button">Find Your Perfect Look</a>
+<a href="about.html" class="contact-button">Know About Us</a>
+</div>
+<a href="#top" class="top-btn">↑ Back to Top</a>
+<footer>
+<h2>VISION POINT OPTICALS</h2>
+<p>See Better. Look Better. Feel Better.</p>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact Us</a>
+</div>
+<p>Rani Ka Bagh, Amritsar, Punjab, India</p>
+<p>Thank you for visiting Vision Point Opticals.</p>
+</footer>
+</body>
+</html>

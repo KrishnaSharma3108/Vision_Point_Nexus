@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - Vision Point Opticals</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-image: url("images/background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        header {
+            background-color: rgba(75, 40, 20, 0.80);
+            height: 115px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            letter-spacing: 5px;
+            color: antiquewhite;
+            text-align: center;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+        }
+        details {
+            position: absolute;
+            right: 35px;
+            top: 30px;
+        }
+        summary {
+            font-size: 35px;
+            cursor: pointer;
+            color: white;
+            list-style: none;
+        }
+        nav {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            width: 180px;
+            background-color: saddlebrown;
+            border-radius: 8px;
+            z-index: 10;
+        }
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 17px;
+        }
+        nav a:hover {
+            background-color: peru;
+        }
+        .products {
+            background-color: rgba(255, 248, 220, 0.95);
+            color: saddlebrown;
+            width: 92%;
+            margin: 45px auto;
+            padding: 30px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .products > h2 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+        }
+        .products > p {
+            font-size: 18px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+        .card {
+            background-color: white;
+            width: 260px;
+            min-height: 390px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 2px 3px 10px gray;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .card h3 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            color: saddlebrown;
+        }
+        .card p {
+            font-size: 16px;
+            color: black;
+            line-height: 1.5;
+        }
+        .card a {
+            display: inline-block;
+            align-self: center;
+            margin-top: auto;
+            background-color: saddlebrown;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        .card a:hover {
+            background-color: peru;
+        }
+        .glasses-section {
+            background-color: rgba(255, 248, 220, 0.97);
+            color: saddlebrown;
+            width: 100%;
+            margin-top: 45px;
+            padding: 25px;
+            box-sizing: border-box;
+            border-radius: 10px;
+        }
+        .glasses-section > h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            text-align: center;
+        }
+        .glasses-section > p {
+            text-align: center;
+            font-size: 17px;
+        }
+        .audience-section {
+            background-color: rgba(255, 255, 255, 0.80);
+            padding: 25px;
+            margin-top: 35px;
+            border-radius: 10px;
+        }
+        .audience-section h3 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: saddlebrown;
+            text-align: center;
+            border-bottom: 2px solid tan;
+            padding-bottom: 15px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .product-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 2px 3px 10px lightgray;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .product-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .product-card h4 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            color: saddlebrown;
+            margin-bottom: 8px;
+        }
+        .brand {
+            font-size: 15px;
+            color: dimgray;
+            margin: 5px 0;
+        }
+        .old-price {
+            color: gray;
+            text-decoration: line-through;
+            font-size: 15px;
+            margin: 8px 0 3px;
+        }
+        .new-price {
+            color: darkgreen;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 3px 0;
+        }
+        .discount {
+            color: firebrick;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px 10px 15px;
+        }
+        .product-card a {
+            background-color: saddlebrown;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: auto;
+        }
+        .product-card a:hover {
+            background-color: peru;
+        }
+        .price-note {
+            font-size: 13px;
+            color: dimgray;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .top-btn {
+            display: block;
+            width: 150px;
+            margin: 25px auto;
+            padding: 12px;
+            background-color: saddlebrown;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .top-btn:hover {
+            background-color: peru;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>VISION POINT OPTICALS</h1>
+        <details>
+            <summary>☰</summary>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </details>
+    </header>
+    <div class="products">
+        <h2>Our Exclusive Collection</h2>
+        <p>
+            Explore our premium range of eyewear designed for
+            comfort, quality and timeless style.
+        </p>
+        <div class="container">
+            <div class="card">
+                <img src="images/eyeglasses2.jpg" alt="Eyeglasses">
+                <h3>Eyeglasses</h3>
+                <p>
+                    Discover stylish and comfortable frames
+                    for everyday use.
+                </p>
+                <a href="#eyeglasses">View Collection</a>
+            </div>
+            <div class="card">
+                <img src="images/sunglass2.jpg" alt="Sunglasses">
+                <h3>Sunglasses</h3>
+                <p>
+                    Explore fashionable sunglasses
+                    for a confident look.
+                </p>
+               <a href="#sunglasses">View Collection</a>
+            </div>
+            <div class="card">
+                <img src="images/contact-lenses.jpg" alt="Contact Lenses">
+                <h3>Contact Lenses</h3>
+                <p>
+                    Find convenient contact lens options
+                    for your everyday needs.
+                </p>
+                <a href="#contact-lenses">View Collection</a>
+            </div>
+        </div>
+        <div class="glasses-section" id="eyeglasses">
+            <h2>Premium Eyeglasses Collection</h2>
+            <p>
+                Explore our Exclusive Eyeglasses Collections
+                for Kids, Men and Women.
+            </p>
+            <div class="audience-section">
+                <h3>Kids Eyeglasses Collection</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="./images/kidsEye1.jpg" alt="Kids Eyeglasses 1">
+                        <h4>Junior Frame 01</h4>
+                        <p class="brand">Brand: Ray-Ban</p>
+                        <p class="old-price">₹3,999</p>
+                        <p class="new-price">₹2,999</p>
+                        <p class="discount">25% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="./images/kidsEyeglass2.jpg" alt="Kids Eyeglasses 2">
+                        <h4>Junior Frame 02</h4>
+                        <p class="brand">Brand: Miraflex</p>
+                        <p class="old-price">₹3,499</p>
+                        <p class="new-price">₹2,799</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="./images/kidsEyeglass3.jpg" alt="Kids Eyeglasses 3">
+                        <h4>Junior Frame 03</h4>
+                        <p class="brand">Brand: Polaroid</p>
+                        <p class="old-price">₹2,999</p>
+                        <p class="new-price">₹2,399</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="./images/kidsEyeglass4.jpg" alt="Kids Eyeglasses 4">
+                        <h4>Junior Frame 04</h4>
+                        <p class="brand">Brand: Nano Vista</p>
+                        <p class="old-price">₹4,499</p>
+                        <p class="new-price">₹3,599</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/kidsEyeglass5.jpg" alt="Kids Eyeglasses 5">
+                        <h4>Junior Frame 05</h4>
+                        <p class="brand">Brand: Carrera</p>
+                        <p class="old-price">₹3,999</p>
+                        <p class="new-price">₹3,199</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/kidsEyeglass6.jpg" alt="Kids Eyeglasses 6">
+                        <h4>Junior Frame 06</h4>
+                        <p class="brand">Brand: Julbo</p>
+                        <p class="old-price">₹3,299</p>
+                        <p class="new-price">₹2,639</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/kidsEyeglass7.jpg" alt="Kids Eyeglasses 7">
+                        <h4>Junior Frame 07</h4>
+                        <p class="brand">Brand: Tommy Hilfiger</p>
+                        <p class="old-price">₹4,999</p>
+                        <p class="new-price">₹3,999</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/kidsEyeglass9.jpg" alt="Kids Eyeglasses 8">
+                        <h4>Junior Frame 08</h4>
+                        <p class="brand">Brand: Fastrack</p>
+                        <p class="old-price">₹2,499</p>
+                        <p class="new-price">₹1,999</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/kidsEyeglass9.jpg" alt="Kids Eyeglasses 9">
+                        <h4>Junior Frame 09</h4>
+                        <p class="brand">Brand: Titan</p>
+                        <p class="old-price">₹2,999</p>
+                        <p class="new-price">₹2,399</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="audience-section">
+                <h3>Men's Eyeglasses Collection</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="images/MenEyeglass1.jpg" alt="Men Eyeglasses 1">
+                        <h4>Classic Frame 01</h4>
+                        <p class="brand">Brand: Ray-Ban</p>
+                        <p class="old-price">₹8,999</p>
+                        <p class="new-price">₹7,199</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/MenEyeglass2.jpg" alt="Men Eyeglasses 2">
+                        <h4>Classic Frame 02</h4>
+                        <p class="brand">Brand: Oakley</p>
+                        <p class="old-price">₹10,999</p>
+                        <p class="new-price">₹8,799</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/Menglass3.jpg" alt="Men Eyeglasses 3">
+                        <h4>Classic Frame 03</h4>
+                        <p class="brand">Brand: Carrera</p>
+                        <p class="old-price">₹6,999</p>
+                        <p class="new-price">₹5,599</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/Menglass4.jpg" alt="Men Eyeglasses 4">
+                        <h4>Classic Frame 04</h4>
+                        <p class="brand">Brand: Titan</p>
+                        <p class="old-price">₹3,999</p>
+                        <p class="new-price">₹3,199</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/MenGlass5.jpg" alt="Men Eyeglasses 5">
+                        <h4>Classic Frame 05</h4>
+                        <p class="brand">Brand: Fastrack</p>
+                        <p class="old-price">₹2,999</p>
+                        <p class="new-price">₹2,399</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/MenEyeglass6.jpg" alt="Men Eyeglasses 6">
+                        <h4>Classic Frame 06</h4>
+                        <p class="brand">Brand: Police</p>
+                        <p class="old-price">₹7,999</p>
+                        <p class="new-price">₹6,399</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/menEyeglass7.jpg" alt="Men Eyeglasses 7">
+                        <h4>Classic Frame 07</h4>
+                        <p class="brand">Brand: Tommy Hilfiger</p>
+                        <p class="old-price">₹7,499</p>
+                        <p class="new-price">₹5,999</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/MenEyeglass8.jpg" alt="Men Eyeglasses 8">
+                        <h4>Classic Frame 08</h4>
+                        <p class="brand">Brand: Armani Exchange</p>
+                        <p class="old-price">₹8,999</p>
+                        <p class="new-price">₹7,199</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/menEyeglass9.jpg" alt="Men Eyeglasses 9">
+                        <h4>Classic Frame 09</h4>
+                        <p class="brand">Brand: Vogue Eyewear</p>
+                        <p class="old-price">₹6,999</p>
+                        <p class="new-price">₹5,599</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="audience-section">
+                <h3>Women's Eyeglasses Collection</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="images/WomenEYeglass1.jpg" alt="Women Eyeglasses 1">
+                        <h4>Elegant Frame 01</h4>
+                        <p class="brand">Brand: Vogue Eyewear</p>
+                        <p class="old-price">₹6,999</p>
+                        <p class="new-price">₹5,599</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/womenEyeglass2.jpg" alt="Women Eyeglasses 2">
+                        <h4>Elegant Frame 02</h4>
+                        <p class="brand">Brand: Ray-Ban</p>
+                        <p class="old-price">₹8,999</p>
+                        <p class="new-price">₹7,199</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/womenEyeglass3.jpg" alt="Women Eyeglasses 3">
+                        <h4>Elegant Frame 03</h4>
+                        <p class="brand">Brand: Michael Kors</p>
+                        <p class="old-price">₹9,999</p>
+                        <p class="new-price">₹7,999</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/womeneyeglass4.jpg" alt="Women Eyeglasses 4">
+                        <h4>Elegant Frame 04</h4>
+                        <p class="brand">Brand: Guess</p>
+                        <p class="old-price">₹7,499</p>
+                        <p class="new-price">₹5,999</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/womenEyeglass5.jpg" alt="Women Eyeglasses 5">
+                        <h4>Elegant Frame 05</h4>
+                        <p class="brand">Brand: Tommy Hilfiger</p>
+                        <p class="old-price">₹7,999</p>
+                        <p class="new-price">₹6,399</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/WomenEyeglass6.jpg" alt="Women Eyeglasses 6">
+                        <h4>Elegant Frame 06</h4>
+                        <p class="brand">Brand: Carrera</p>
+                        <p class="old-price">₹6,999</p>
+                        <p class="new-price">₹5,599</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/womenEyeglass7.jpg" alt="Women Eyeglasses 7">
+                        <h4>Elegant Frame 07</h4>
+                        <p class="brand">Brand: Armani Exchange</p>
+                        <p class="old-price">₹8,999</p>
+                        <p class="new-price">₹7,199</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/womenEyeglass8.jpg" alt="Women Eyeglasses 8">
+                        <h4>Elegant Frame 08</h4>
+                        <p class="brand">Brand: Titan</p>
+                        <p class="old-price">₹4,999</p>
+                        <p class="new-price">₹3,999</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/WomenEyeglass9.jpg" alt="Women Eyeglasses 9">
+                        <h4>Elegant Frame 09</h4>
+                        <p class="brand">Brand: Fastrack</p>
+                        <p class="old-price">₹3,499</p>
+                        <p class="new-price">₹2,799</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="contact.html">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+            <a href="#top" class="top-btn">↑ Back to Top</a>
+        </div>
+        <div class="glasses-section" id="sunglasses">
+    <h2>Premium Sunglasses Collection</h2>
+    <p>
+        Explore stylish sunglasses collections for kids,
+        men and women.
+    </p>    
+    <div class="audience-section">
+        <h3>Kids Sunglasses Collection</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/kidsSunglass1.jpg" alt="Kids Sunglasses 1">
+                <h4>Junior Sun Frame 01</h4>
+                <p class="brand">Brand: Ray-Ban Junior</p>
+                <p class="old-price">₹3,000</p>
+                <p class="new-price">₹2,400</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/kidsSunglass2.jpg" alt="Kids Sunglasses 2">
+                <h4>Junior Sun Frame 02</h4>
+                <p class="brand">Brand: Polaroid</p>
+                <p class="old-price">₹2,500</p>
+                <p class="new-price">₹2,000</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/kidsSunglass3.jpg" alt="Kids Sunglasses 3">
+                <h4>Junior Sun Frame 03</h4>
+                <p class="brand">Brand: Julbo</p>
+                <p class="old-price">₹3,500</p>
+                <p class="new-price">₹2,800</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/kidsSunglass4.jpg" alt="Kids Sunglasses 4">
+                <h4>Junior Sun Frame 04</h4>
+                <p class="brand">Brand: Carrera</p>
+                <p class="old-price">₹3,000</p>
+                <p class="new-price">₹2,400</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/KidsSunglass5.jpg" alt="Kids Sunglasses 5">
+                <h4>Junior Sun Frame 05</h4>
+                <p class="brand">Brand: Oakley</p>
+                <p class="old-price">₹4,000</p>
+                <p class="new-price">₹3,200</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/kidsSunglass6.jpg" alt="Kids Sunglasses 6">
+                <h4>Junior Sun Frame 06</h4>
+                <p class="brand">Brand: Fastrack</p>
+                <p class="old-price">₹2,000</p>
+                <p class="new-price">₹1,600</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="audience-section">
+        <h3>Men's Sunglasses Collection</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/menSunglass1.jpg" alt="Men Sunglasses 1">
+                <h4>Classic Sun Frame 01</h4>
+                <p class="brand">Brand: Ray-Ban</p>
+                <p class="old-price">₹8,000</p>
+                <p class="new-price">₹6,400</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/menSunglass2.jpg" alt="Men Sunglasses 2">
+                <h4>Classic Sun Frame 02</h4>
+                <p class="brand">Brand: Oakley</p>
+                <p class="old-price">₹10,000</p>
+                <p class="new-price">₹8,000</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/menSunglass3.jpg" alt="Men Sunglasses 3">
+                <h4>Classic Sun Frame 03</h4>
+                <p class="brand">Brand: Carrera</p>
+                <p class="old-price">₹6,000</p>
+                <p class="new-price">₹4,800</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/menSunglass4.jpg" alt="Men Sunglasses 4">
+                <h4>Classic Sun Frame 04</h4>
+                <p class="brand">Brand: Police</p>
+                <p class="old-price">₹7,000</p>
+                <p class="new-price">₹5,600</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/Mensunglass5.jpg" alt="Men Sunglasses 5">
+                <h4>Classic Sun Frame 05</h4>
+                <p class="brand">Brand: Fastrack</p>
+                <p class="old-price">₹3,000</p>
+                <p class="new-price">₹2,400</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/menSunglass6.jpg" alt="Men Sunglasses 6">
+                <h4>Classic Sun Frame 06</h4>
+                <p class="brand">Brand: Tommy Hilfiger</p>
+                <p class="old-price">₹8,000</p>
+                <p class="new-price">₹6,400</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="audience-section">
+        <h3>Women's Sunglasses Collection</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/WomenSunglass1.jpg" alt="Women Sunglasses 1">
+                <h4>Elegant Sun Frame 01</h4>
+                <p class="brand">Brand: Vogue Eyewear</p>
+                <p class="old-price">₹6,000</p>
+                <p class="new-price">₹4,800</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/WomenSunglass2.jpg" alt="Women Sunglasses 2">
+                <h4>Elegant Sun Frame 02</h4>
+                <p class="brand">Brand: Ray-Ban</p>
+                <p class="old-price">₹8,000</p>
+                <p class="new-price">₹6,400</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/WomenSunglass3.jpg" alt="Women Sunglasses 3">
+                <h4>Elegant Sun Frame 03</h4>
+                <p class="brand">Brand: Michael Kors</p>
+                <p class="old-price">₹9,000</p>
+                <p class="new-price">₹7,200</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/womenSunglass4.jpg" alt="Women Sunglasses 4">
+                <h4>Elegant Sun Frame 04</h4>
+                <p class="brand">Brand: Guess</p>
+                <p class="old-price">₹7,000</p>
+                <p class="new-price">₹5,600</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/Womensunglass5.jpg" alt="Women Sunglasses 5">
+                <h4>Elegant Sun Frame 05</h4>
+                <p class="brand">Brand: Carrera</p>
+                <p class="old-price">₹6,000</p>
+                <p class="new-price">₹4,800</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+            <div class="product-card">
+                <img src="images/womenSunglass6.jpg" alt="Women Sunglasses 6">
+                <h4>Elegant Sun Frame 06</h4>
+                <p class="brand">Brand: Armani Exchange</p>
+                <p class="old-price">₹9,000</p>
+                <p class="new-price">₹7,200</p>
+                <p class="discount">20% OFF</p>
+                <a href="contact.html">Enquire Now</a>
+            </div>
+        </div>
+         <a href="#top" class="top-btn">↑ Back to Top</a>
+    </div>    
+</div>
+<div class="glasses-section" id="contact-lenses">
+    <h2>Premium Contact Lenses Collection</h2>
+    <p>
+        Explore comfortable and convenient contact lens
+        options for your everyday vision needs.
+    </p>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="./images/contactlensebox.jpg" alt="Daily Contact Lenses">
+            <h4>Daily Disposable Lenses</h4>
+            <p class="brand">Brand: ACUVUE</p>
+            <p class="old-price">₹2,500</p>
+            <p class="new-price">₹1,999</p>
+            <p class="discount">20% OFF</p>
+            <a href="contact.html">Enquire Now</a>
+        </div>
+        <div class="product-card">
+            <img src="images/contactlensbox3.jpg" alt="Monthly Contact Lenses">
+            <h4>Monthly Contact Lenses</h4>
+            <p class="brand">Brand: Bausch + Lomb</p>
+            <p class="old-price">₹3,000</p>
+            <p class="new-price">₹2,400</p>
+            <p class="discount">20% OFF</p>
+            <a href="contact.html">Enquire Now</a>
+        </div>
+        <div class="product-card">
+            <img src="./images/contactlensebox2.jpg" alt="Contact Lenses">
+            <h4>Premium Contact Lenses</h4>
+            <p class="brand">Brand: Alcon</p>
+            <p class="old-price">₹2,800</p>
+            <p class="new-price">₹2,240</p>
+            <p class="discount">20% OFF</p>
+            <a href="contact.html">Enquire Now</a>
+        </div>
+    </div>
+    <a href="#top" class="top-btn">↑ Back to Top</a>
+</div>
+    </div>    
+
+</body>
+</html>
