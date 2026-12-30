@@ -1,0 +1,354 @@
+ * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-image: url("../../images/background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        header {
+            background-color: rgba(75, 40, 20, 0.80);
+            height: 115px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            letter-spacing: 5px;
+            color: antiquewhite;
+            text-align: center;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+        }
+        details {
+            position: absolute;
+            right: 35px;
+            top: 30px;
+        }
+        summary {
+            font-size: 35px;
+            cursor: pointer;
+            color: white;
+            list-style: none;
+        }
+        nav {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            width: 180px;
+            background-color: saddlebrown;
+            border-radius: 8px;
+            z-index: 10;
+        }
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 17px;
+        }
+        nav a:hover {
+            background-color: peru;
+        }
+        .products {
+            background-color: rgba(255, 248, 220, 0.95);
+            color: saddlebrown;
+            width: 92%;
+            margin: 45px auto;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .products > h2 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+        }
+        .products > p {
+            font-size: 18px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+        .card {
+            background-color: white;
+            width: 100%;
+            min-width: 0;
+            min-height: 390px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 2px 3px 10px gray;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+        .card h3 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            color: saddlebrown;
+        }
+        .card p {
+            font-size: 16px;
+            color: black;
+            line-height: 1.5;
+        }
+        .card a {
+            display: inline-block;
+            align-self: center;
+            margin-top: auto;
+            background-color: saddlebrown;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        .card a:hover,
+        .product-card a:hover,
+        .top-btn:hover {
+            background-color: peru;
+        }
+        .glasses-section {
+            background-color: rgba(255, 248, 220, 0.97);
+            color: saddlebrown;
+            width: 100%;
+            margin-top: 45px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        .glasses-section > h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            text-align: center;
+        }
+        .glasses-section > p {
+            text-align: center;
+            font-size: 17px;
+        }
+        .audience-section {
+            background-color: rgba(255, 255, 255, 0.80);
+            padding: 25px;
+            margin-top: 35px;
+            border-radius: 10px;
+        }
+        .audience-section h3 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: saddlebrown;
+            text-align: center;
+            border-bottom: 2px solid tan;
+            padding-bottom: 15px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            align-items: stretch;
+        }
+        .product-card {
+            background-color: white;
+            width: 100%;
+            min-width: 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 2px 3px 10px lightgray;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .product-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            background-color: white;
+            border-radius: 8px;
+            display: block;
+        }
+        .product-card h4 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            color: saddlebrown;
+            margin-bottom: 8px;
+        }
+        .brand {
+            font-size: 15px;
+            color: dimgray;
+            margin: 5px 0;
+        }
+        .old-price {
+            color: gray;
+            text-decoration: line-through;
+            font-size: 15px;
+            margin: 8px 0 3px;
+        }
+        .new-price {
+            color: darkgreen;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 3px 0;
+        }
+        .discount {
+            color: firebrick;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px 10px 15px;
+        }
+        .product-card a {
+            display: block;
+            background-color: saddlebrown;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: auto;
+        }
+        .price-note {
+            font-size: 13px;
+            color: dimgray;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .top-btn {
+            display: block;
+            width: 150px;
+            margin: 25px auto;
+            padding: 12px;
+            background-color: saddlebrown;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        @media screen and (max-width: 900px) {
+            .container,
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+            .products > h2 {
+                font-size: 32px;
+            }
+            .glasses-section > h2 {
+                font-size: 30px;
+            }
+        }
+        @media screen and (max-width: 600px) {
+            body {
+                background-attachment: scroll;
+            }
+            header {
+                height: 85px;
+            }
+            header h1 {
+                font-size: 19px;
+                letter-spacing: 2px;
+                width: 75%;
+            }
+            details {
+                right: 12px;
+                top: 22px;
+            }
+            summary {
+                font-size: 27px;
+            }
+            nav {
+                width: 155px;
+                top: 40px;
+            }
+            nav a {
+                font-size: 15px;
+                padding: 12px;
+            }
+            .products {
+                width: 96%;
+                padding: 15px;
+                margin: 20px auto;
+            }
+            .products > h2 {
+                font-size: 27px;
+            }
+            .products > p {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .card {
+                min-height: auto;
+                padding: 15px;
+            }
+            .card img {
+                height: 200px;
+            }
+            .card h3 {
+                font-size: 23px;
+            }
+            .glasses-section {
+                padding: 15px;
+                margin-top: 25px;
+            }
+            .glasses-section > h2 {
+                font-size: 25px;
+            }
+            .glasses-section > p {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+            .audience-section {
+                padding: 12px;
+                margin-top: 25px;
+            }
+            .audience-section h3 {
+                font-size: 23px;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .product-card {
+                width: 100%;
+                padding: 15px;
+            }
+            .product-card img {
+                height: 220px;
+            }
+            .product-card h4 {
+                font-size: 21px;
+            }
+            .product-card a {
+                width: 100%;
+            }
+            .price-note {
+                font-size: 12px;
+            }
+        }
